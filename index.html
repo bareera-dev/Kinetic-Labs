@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KINETIC LABS — Athletic Conditioning &amp; Performance Club</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-box">K</span>
+        <span>KINETIC LABS</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#schedule">Classes</a>
+        <a href="#zones">Training Zones</a>
+        <a href="#membership">Passes</a>
+      </nav>
+
+      <button id="open-pass-btn" class="pass-trigger">
+        <span>MY PASSES</span>
+        <span id="pass-count" class="pass-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Asymmetric Split Hero -->
+  <section class="hero">
+    <div class="container hero-layout">
+      <div class="hero-copy">
+        <div class="status-pill">
+          <span class="pulse-dot"></span> CLUB DOORS OPEN &bull; 05:00 – 23:00
+        </div>
+        <h1>TRAIN WITH <span>MEASURED</span> INTENSITY.</h1>
+        <p>
+          Heart-rate tracked HIIT circuits, Olympic lifting platforms, and cold-plunge recovery labs engineered for measurable athletic output.
+        </p>
+        <div class="hero-btns">
+          <a href="#schedule" class="btn btn-neon">Book a Session</a>
+          <a href="#zones" class="btn btn-ghost">Explore Facility</a>
+        </div>
+      </div>
+
+      <!-- Live Club Metrics Card -->
+      <div class="metrics-panel">
+        <div class="panel-header">
+          <span>LIVE STUDIO TELEMETRY</span>
+          <span class="live-tag">ACTIVE</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-cell">
+            <span class="metric-val">18°C</span>
+            <span class="metric-key">Turf Zone Temp</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-val">4°C</span>
+            <span class="metric-key">Cold Plunge Lab</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-val">12</span>
+            <span class="metric-key">Lifting Racks</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-val">45m</span>
+            <span class="metric-key">Block Duration</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Class Schedule -->
+  <section id="schedule" class="container section-block">
+    <div class="schedule-top">
+      <div>
+        <span class="eyebrow">WEEKLY TIMETABLE</span>
+        <h2>Reserve Your Training Block</h2>
+      </div>
+
+      <!-- Day Selector -->
+      <div class="day-switcher" id="day-filters">
+        <button data-day="MON" class="day-btn active">MON</button>
+        <button data-day="WED" class="day-btn">WED</button>
+        <button data-day="FRI" class="day-btn">FRI</button>
+        <button data-day="SAT" class="day-btn">SAT</button>
+      </div>
+    </div>
+
+    <!-- Intensity Filter Bar -->
+    <div class="intensity-bar" id="intensity-filters">
+      <button data-level="all" class="level-chip active">All Disciplines</button>
+      <button data-level="strength" class="level-chip">Strength &amp; Power</button>
+      <button data-level="conditioning" class="level-chip">Metabolic HIIT</button>
+      <button data-level="recovery" class="level-chip">Mobility &amp; Breath</button>
+    </div>
+
+    <!-- Class List Container -->
+    <div id="class-list" class="class-list"></div>
+  </section>
+
+  <!-- Training Zones -->
+  <section id="zones" class="zones-band">
+    <div class="container">
+      <span class="eyebrow">FACILITY ARCHITECTURE</span>
+      <h2 class="zones-heading">Three Specialized Floors</h2>
+
+      <div class="zones-grid">
+        <div class="zone-card">
+          <span class="zone-index">ZONE // A</span>
+          <h3>The Iron Foundry</h3>
+          <p>Competition calibrated Eleiko plates, 12 power racks, and shock-absorbing oak platforms.</p>
+        </div>
+        <div class="zone-card">
+          <span class="zone-index">ZONE // B</span>
+          <h3>40M Sprint Turf</h3>
+          <p>Indoor sled tracks, SkiErgs, Concept2 rowers, and live heart-rate leaderboard displays.</p>
+        </div>
+        <div class="zone-card">
+          <span class="zone-index">ZONE // C</span>
+          <h3>Contrast Recovery</h3>
+          <p>Cedar infrared saunas paired with dual 4°C cold immersion tubs for rapid muscle recovery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Drop-In Pass Banner -->
+  <section id="membership" class="container section-block">
+    <div class="cta-banner">
+      <div>
+        <h2>No Annual Lock-Ins. Pay Per Block.</h2>
+        <p>Book single drop-in sessions or bundle classes directly into your pass wallet.</p>
+      </div>
+      <a href="#schedule" class="btn btn-dark">View Today's Slots &rarr;</a>
+    </div>
+  </section>
+
+  <!-- Slide-Out Pass Wallet Drawer -->
+  <div id="pass-drawer" class="drawer hidden">
+    <div id="pass-backdrop" class="drawer-backdrop"></div>
+    <aside class="drawer-box">
+      <div>
+        <div class="drawer-head">
+          <h3>SESSION PASSES</h3>
+          <button id="close-pass-btn" class="close-x" aria-label="Close passes">&times;</button>
+        </div>
+        <div id="booked-list" class="booked-list"></div>
+      </div>
+
+      <div class="drawer-foot">
+        <div class="total-line">
+          <span>TOTAL DUE</span>
+          <span id="pass-total">$0.00</span>
+        </div>
+        <button id="confirm-booking-btn" class="btn btn-neon btn-full">Confirm Spot Reservation</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden">Spot added to your pass!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

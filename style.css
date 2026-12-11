@@ -1,0 +1,693 @@
+/* Kinetic Labs — Neon Lime & Carbon Athletic Theme */
+:root {
+  --bg-canvas: #111210;
+  --bg-panel: #191b17;
+  --bg-tile: #22251f;
+  --line: #2e322a;
+  --text-white: #f4f5f0;
+  --text-dim: #9ca196;
+  --neon: #bef264;
+  --neon-bright: #d9f99d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-white);
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 0.25rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btn-neon {
+  background-color: var(--neon);
+  color: var(--bg-canvas);
+}
+
+.btn-neon:hover {
+  background-color: var(--neon-bright);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--text-white);
+  border-color: var(--line);
+}
+
+.btn-ghost:hover {
+  border-color: var(--neon);
+  color: var(--neon);
+}
+
+.btn-dark {
+  background-color: var(--bg-canvas);
+  color: var(--neon);
+}
+
+.btn-dark:hover {
+  background-color: #1f211d;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(17, 18, 16, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+  height: 4.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 900;
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+}
+
+.brand-box {
+  background-color: var(--neon);
+  color: var(--bg-canvas);
+  width: 1.75rem;
+  height: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.2rem;
+  font-weight: 900;
+}
+
+.nav-links {
+  display: none;
+  gap: 2rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+}
+
+.nav-links a:hover {
+  color: var(--neon);
+}
+
+.pass-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: var(--bg-panel);
+  color: var(--text-white);
+  border: 1px solid var(--line);
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+.pass-trigger:hover {
+  border-color: var(--neon);
+}
+
+.pass-badge {
+  background-color: var(--neon);
+  color: var(--bg-canvas);
+  padding: 0.1rem 0.45rem;
+  border-radius: 0.2rem;
+  font-weight: 900;
+}
+
+/* Hero */
+.hero {
+  padding: 4.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--neon);
+  background-color: var(--bg-panel);
+  border: 1px solid var(--line);
+  padding: 0.4rem 0.85rem;
+  border-radius: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.pulse-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--neon);
+}
+
+.hero-copy h1 {
+  font-size: 2.75rem;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+}
+
+.hero-copy h1 span {
+  color: var(--neon);
+}
+
+.hero-copy p {
+  color: var(--text-dim);
+  font-size: 1.05rem;
+  max-width: 520px;
+  margin-bottom: 2rem;
+}
+
+.hero-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* Telemetry Panel */
+.metrics-panel {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 1.75rem;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.live-tag {
+  color: var(--neon);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.metric-cell {
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--line);
+  padding: 1.25rem;
+  border-radius: 0.35rem;
+}
+
+.metric-val {
+  display: block;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--neon);
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+}
+
+.metric-key {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Schedule Section */
+.section-block {
+  padding: 4.5rem 1.25rem;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--neon);
+  margin-bottom: 0.4rem;
+}
+
+.schedule-top {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.schedule-top h2 {
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+.day-switcher {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.day-btn {
+  padding: 0.6rem 1.15rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  background-color: var(--bg-panel);
+  color: var(--text-dim);
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.day-btn:hover {
+  border-color: var(--neon);
+  color: var(--text-white);
+}
+
+.day-btn.active {
+  background-color: var(--neon);
+  color: var(--bg-canvas);
+  border-color: var(--neon);
+}
+
+.intensity-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.level-chip {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background-color: transparent;
+  color: var(--text-dim);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.level-chip.active {
+  background-color: var(--bg-tile);
+  color: var(--neon);
+  border-color: var(--neon);
+}
+
+/* Horizontal Class Rows */
+.class-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.class-row {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transition: border-color 0.2s ease;
+}
+
+.class-row:hover {
+  border-color: #4b5244;
+}
+
+.class-time-col {
+  min-width: 130px;
+}
+
+.class-time {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--neon);
+}
+
+.class-duration {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.class-info-col {
+  flex-grow: 1;
+}
+
+.class-discipline {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--neon);
+  margin-bottom: 0.3rem;
+}
+
+.class-info-col h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.35rem;
+}
+
+.class-info-col p {
+  font-size: 0.88rem;
+  color: var(--text-dim);
+}
+
+.class-action-col {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.spots-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.spots-text strong {
+  color: var(--text-white);
+}
+
+.book-btn {
+  padding: 0.65rem 1.15rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background-color: var(--bg-tile);
+  color: var(--text-white);
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.book-btn:hover {
+  background-color: var(--neon);
+  color: var(--bg-canvas);
+  border-color: var(--neon);
+}
+
+/* Training Zones */
+.zones-band {
+  background-color: var(--bg-panel);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 4.5rem 0;
+}
+
+.zones-heading {
+  font-size: 2rem;
+  font-weight: 900;
+  margin-bottom: 2rem;
+}
+
+.zones-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.zone-card {
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--neon);
+  padding: 1.75rem;
+  border-radius: 0.35rem;
+}
+
+.zone-index {
+  display: block;
+  font-family: monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--neon);
+  margin-bottom: 0.5rem;
+}
+
+.zone-card h3 {
+  margin-bottom: 0.5rem;
+}
+
+.zone-card p {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+/* High-Contrast Neon CTA Banner */
+.cta-banner {
+  background-color: var(--neon);
+  color: var(--bg-canvas);
+  border-radius: 0.5rem;
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.cta-banner h2 {
+  font-size: 1.75rem;
+  font-weight: 900;
+  margin-bottom: 0.35rem;
+}
+
+.cta-banner p {
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+/* Slide-Out Drawer */
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+
+.drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+.drawer-box {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 100%;
+  max-width: 400px;
+  background-color: var(--bg-panel);
+  border-left: 1px solid var(--line);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.close-x {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 1.75rem;
+  cursor: pointer;
+}
+
+.booked-list {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.booked-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--line);
+  padding: 0.9rem 1rem;
+  border-radius: 0.35rem;
+}
+
+.booked-name {
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.booked-meta {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.cancel-btn {
+  background: none;
+  border: none;
+  color: #f87171;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-dim);
+  padding: 2.5rem 0;
+  font-size: 0.9rem;
+}
+
+.drawer-foot {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.total-line {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 900;
+  margin-bottom: 1rem;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  background-color: var(--neon);
+  color: var(--bg-canvas);
+  font-weight: 900;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.75rem 1.35rem;
+  border-radius: 0.25rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+/* Responsive Media Queries */
+@media (min-width: 768px) {
+  .nav-links {
+    display: flex;
+  }
+
+  .schedule-top {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .class-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .zones-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cta-banner {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-layout {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+
+  .hero-copy h1 {
+    font-size: 3.5rem;
+  }
+}
